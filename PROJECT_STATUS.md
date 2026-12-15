@@ -1,6 +1,14 @@
 # Portfolio project status
 
-Updated: 2026-11-18
+Updated: 2026-12-14
+
+## Search case study — Figma implementation
+
+- Rebuilt `/work/usaspending-search/` from the [Search desktop frame](https://www.figma.com/design/by1dNRDQ4Po9vYxDdetk4e/?node-id=500-222). The earlier mobile example informed the stacked navigation and 24px gutters. Mobile uses the desktop narrative and figures.
+- Used local variable fonts and the original Figma visuals. Each screenshot opens at full size so small labels, tables, and charts remain readable. Removed location metadata from the summit photograph.
+- The editorial layout is opt-in. Work links to the homepage’s Featured Work section, which already includes Search. About and Contact still use sample identity and contact details.
+- Review on `staging/portfolio-review` before merging to production. The implementation follows the Figma copy with minor grammar and caption fixes. Portfolio claims still need editorial approval.
+- Local validation passed with npm ci, npm run check, npm run build, and Chromium layout and link checks. Automated axe checks covered 390px and 1440px.
 
 ## Desktop footer
 
@@ -55,7 +63,7 @@ The Astro workspace replaced the older Jekyll source, which remains in Git histo
 - Replace mock featured cards, sample projects, and unsupported sample metrics
 - Populate homepage Work History and About Me
 - Replace About/Contact identity and contact placeholders; add real resume link
-- Review the Search draft and replace the remaining image placeholders
+- Review the Search implementation and portfolio claims before publishing
 - Develop Govini library/templates case study; third case study remains deferred
 - Verify browser interactions, responsiveness, and accessibility
 - Local validation passed: npm ci, npm run check (0 errors/warnings), npm run build (8 pages)

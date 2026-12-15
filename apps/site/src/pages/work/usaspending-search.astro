@@ -1,11 +1,35 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import USAspendingSearchCaseStudy from "../../components/USAspendingSearchCaseStudy.astro";
+import "@fontsource-variable/zalando-sans";
+import "@fontsource-variable/zalando-sans-expanded";
+import "@fontsource-variable/roboto/standard.css";
+import "@fontsource-variable/inter";
+import "../../styles/case-study.css";
 ---
 <BaseLayout
-  title="USAspending.gov Search Experience | Case Study"
-  description="Designing USAspending.gov's search experience for investigating federal spending across agencies, recipients, award types, and locations."
+  title="Redesigning the USAspending.gov Search Experience | Marco Mendoza"
+  description="How I redesigned USAspending.gov Search to help people find federal awards and analyze spending by category, time, and geography."
   currentPath="/work"
+  editorial
 >
+  <header slot="header" class="case-nav">
+    <a href="/" class="case-brand">Marco Mendoza</a>
+    <nav aria-label="Primary">
+      <a href="/#featured-rail-title">Work</a>
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </header>
+
   <USAspendingSearchCaseStudy />
+
+  <footer slot="footer" class="case-footer">
+    <div class="case-closing">
+      <a href="/#featured-rail-title">← Back to selected work</a>
+      <p>Have a project or open position that could benefit from my experience? I’d like to hear about it.</p>
+      <a href="/contact/">Let’s talk</a>
+    </div>
+    <p class="case-signature">Marco Mendoza · Portfolio</p>
+  </footer>
 </BaseLayout>
