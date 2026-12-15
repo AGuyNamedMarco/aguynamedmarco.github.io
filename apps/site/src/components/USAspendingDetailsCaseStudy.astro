@@ -1,0 +1,199 @@
+---
+import CaseStudyFigure from "./CaseStudyFigure.astro";
+import USAspendingHero from "./USAspendingHero.astro";
+import USAspendingPersonas from "./USAspendingPersonas.astro";
+import award from "../assets/award-details/full.png";
+import summary from "../assets/award-details/header.png";
+import contract from "../assets/award-details/contract-activity.png";
+import orders from "../assets/award-details/idv-activity.png";
+import AwardResearchGallery from "./AwardResearchGallery.astro";
+import "../styles/award-details.css";
+import oldRecord from "../assets/award-details/legacy-award.png";
+import overview from "../assets/award-details/overview.webp";
+import amounts from "../assets/award-details/amounts.png";
+
+const article = "https://gijn.org/stories/want-to-track-the-pentagons-funding-heres-how-you-can-follow-the-money/";
+---
+
+<article class="case-study award-details">
+  <USAspendingHero
+    feature="Award Details Page"
+    subtitle="Telling a clearer story about how government projects are funded."
+    showDivider={false}
+  />
+
+  <section class="case-takeaways">
+    <h2>Key Takeaways</h2>
+    <div>
+      <section>
+        <h3>The Problem</h3>
+        <p>Research revealed that users found existing procurement data sources overwhelming and difficult to parse.</p>
+      </section>
+      <section>
+        <h3>The Solution</h3>
+        <p>I designed the pages to help users identify each award and find answers to common questions about it.</p>
+      </section>
+      <section>
+        <h3>The Impact</h3>
+        <p>I included visualizations that compared how much the government had committed to an award with how much it had actually paid.</p>
+      </section>
+    </div>
+  </section>
+
+  <CaseStudyFigure variant="overview" asset={overview} width={1080}
+    alt="The contract summary, award amounts, description, and funding activity together on one page." />
+
+  <section class="case-band split opportunity">
+    <div class="case-copy">
+      <h2>THE OPPORTUNITY</h2>
+      <h3>Helping the public see what the government actually paid</h3>
+      <p>If you wanted to know how much the federal government spent on a project, you might visit USAspending.gov, an official source of federal procurement data, and expect to find it easily and understand it quickly. Instead, you’d find a monolithic table of text.</p>
+      <p>While this style of presentation may have been functional, I asked the question, “Can the average person actually understand this?”</p>
+      <p>Treasury had an opportunity to tell a clearer story of how much the federal government was spending. It was my goal to redesign the page in a way that anyone could understand.</p>
+    </div>
+    <CaseStudyFigure variant="record" asset={oldRecord} width={458}
+      alt="The earlier USAspending.gov Prime Award Spending Data screen with amounts, purchaser and contract details."
+      caption="An award detail page from the previous version of USAspending.gov." />
+  </section>
+
+  <section class="case-band split wash challenge">
+    <div class="case-copy">
+      <h2>THE CHALLENGE</h2>
+      <h3>Making complex records readable while staying true to the data</h3>
+      <p>Federal procurement data is dense and serves many use cases.</p>
+      <p>The main challenge was how to organize the data in a way that prioritized information by how often it was needed across all use cases.</p>
+      <p>Another challenge was how to create a flexible design that could accommodate different types of records and data.</p>
+      <p>Lastly, how should we handle incomplete or anomalous data?</p>
+    </div>
+    <USAspendingPersonas />
+  </section>
+
+  <section class="case-band role">
+    <div class="case-copy">
+      <h2>MY ROLE</h2>
+      <h3>Leading the design from award data to a working page</h3>
+      <p>I was the lead UX/UI designer for the Award Details page on a team of two. This involved creating a research strategy to understand the needs of users who work with federal spending data, executing that strategy, and ultimately using the insights to design the page.</p>
+      <p>I also worked with client-side product owners to ensure their requirements were accounted for in the design and worked with developers to ensure the design direction aligned with our technical capabilities.</p>
+    </div>
+  </section>
+
+  <section class="case-band split wash discovery">
+    <div class="case-copy">
+      <h2>DISCOVERY</h2>
+      <h3>Identifying what readers need to understand an award</h3>
+      <p>My team interviewed multiple individuals who worked with federal spending data in a variety of capacities to understand their goals.</p>
+      <p>We discovered the following opportunities.</p>
+      <ol>
+        <li><strong>Clearly establish the organizations involved, related awards, and the contract’s timeline.</strong> Across all use cases, users needed to know which agency was buying, which organization was being paid, whether the award was part of a larger contract, and whether the contract was still active.</li>
+        <li><strong>Clarify the award amounts.</strong> Every user we talked to expressed frustration with understanding award amounts from just the raw figures.</li>
+        <li><strong>Show when funding changed.</strong> Seeing transactions within an award was only possible by downloading data sets and manually filtering by contract ID, making it difficult to see how funding progressed.</li>
+      </ol>
+    </div>
+    <AwardResearchGallery />
+  </section>
+
+  <section class="case-band split exploration">
+    <div class="case-copy">
+      <h2>EXPLORATION</h2>
+      <h3>Exploring flexible layouts and charts that make spending clear at a glance</h3>
+      <p>I created several wireframes that explored different layouts, playing around with the idea of answering someone’s questions about the record in view. What emerged were modules that grouped the record’s data points and presented them in a way that emphasized the underlying story the data represented.</p>
+      <p>I presented ideas to our team for feedback, which confirmed a two-column approach. The modules could span either one or both columns, giving us the flexibility to choose a size for each section based on what we needed to explain.</p>
+      <p>The rest of the exploration consisted of figuring out exactly what the modules would be and what questions they should answer.</p>
+    </div>
+    <AwardResearchGallery sketches />
+  </section>
+
+  <section class="case-band split wash solution">
+    <div class="case-copy">
+      <h2>THE SOLUTION</h2>
+      <h3>Organizing each award around the questions readers ask</h3>
+      <p>The final design used a two-column layout with the following sections.</p>
+      <ol>
+        <li><strong>Summary</strong> — Identifies the award and the organizations involved. Also indicates related awards and the award timeline.</li>
+        <li><strong>Award Amounts</strong> — Displays the dollar amounts that have been obligated and paid out against the award’s current and maximum values.</li>
+        <li><strong>Description</strong> — Includes the provided description of what was purchased and the classification codes that categorize it.</li>
+        <li><strong>Contract Activity</strong> — A burnup chart of the transactions of an award, visualizing how it was funded over time.</li>
+        <li><strong>Budget</strong> — A breakdown of the budget accounts that funded the award.</li>
+        <li><strong>Award History</strong> — A table of the award’s transaction data (visualized in Contract Activity) as well as reported subawards and outlay data.</li>
+        <li><strong>Additional Information</strong> — A collection of miscellaneous attributes of the award used for various niche use cases.</li>
+      </ol>
+    </div>
+    <CaseStudyFigure variant="full" asset={award} width={356}
+      alt="All seven sections from the award summary through award history and additional information."
+      caption="The full view of the updated Award Details page." />
+  </section>
+
+  <div class="case-decisions">
+    <section class="decision">
+      <div class="case-copy">
+        <h2>KEY DESIGN DECISIONS 1/3</h2>
+        <h3>Give readers enough information to recognize the award</h3>
+        <p>The first thing a user needs to know is what they’re looking at, so at the top of the page, I included all of the establishing information about the award, including the award type, its unique identifier, and the agency and recipient involved. Related awards are shown for easy reference and the award timeline is visualized to clearly show its progress.</p>
+      </div>
+      <CaseStudyFigure asset={summary} width={740}
+        alt="A definitive contract with the Department of Energy, its recipient, related awards, and the performance timeline."
+        caption="The award summary module showing the involved agency, recipient, and other details." />
+    </section>
+
+    <section class="decision">
+      <div class="case-copy">
+        <h2>KEY DESIGN DECISIONS 2/3</h2>
+        <h3>Give the dollar amounts room to explain each other</h3>
+        <p>Clarifying how much the award is worth was important for all users. I created a segmented bar chart visualization that overlaid the four amounts associated with contracts. This helps to put the amounts in context with one another, giving the user an indication of the award’s spending progress.</p>
+      </div>
+      <CaseStudyFigure asset={amounts} width={740}
+        alt="Design example showing $5.1 million paid, $11 million obligated, $31.4 million in current value, and $45.2 million in potential value."
+        caption="The award amounts chart displaying outlays, obligations, and the award’s current and maximum values." />
+    </section>
+
+    <section class="decision">
+      <div class="case-copy">
+        <h2>KEY DESIGN DECISIONS - 3/3</h2>
+        <h3>Visualize the changes in funding</h3>
+        <p>An award receives its funding progressively through what are known as “transactions.” In the past these transactions were displayed on separate pages, requiring users to download all transactions of an award and manually collate them to see the full story of how it was funded.</p>
+        <p>Here I created a burnup chart that visualizes when the award received funding and for how much. It also shows the award’s maximum value and timeline.</p>
+      </div>
+      <CaseStudyFigure asset={contract} width={740}
+        alt="A stepped chart showing successive increases in funding alongside the maximum value and contract dates."
+        caption="The contract activity chart displaying award funding over time." />
+      <div class="example">
+        <p>For indefinite delivery vehicles (IDVs), I created a chart with one bar per order so readers could compare funding across orders.</p>
+        <CaseStudyFigure asset={orders} width={740}
+          alt="Each horizontal bar represents an order, with colors showing obligated amounts, remaining potential value, and amounts over the limit."
+          caption="The indefinite delivery vehicle (IDV) activity chart displaying funding progress across orders." />
+      </div>
+    </section>
+  </div>
+
+  <section class="case-band wash impact">
+    <div class="case-copy">
+      <h2>IMPACT</h2>
+      <h3>Federal spending, easily explained</h3>
+      <p>The redesigned page transformed the data of federal spending records into something approachable and easily understood, giving even casual users a clearer idea of how federal funds are spent within individual awards.</p>
+      <p>New features like the award amount bar chart, contract activity burnup chart, and subaward tables solved long-standing pain points for users who relied on time-consuming workarounds.</p>
+      <p>For our team, organizing the page by related data points and creating reusable design patterns also streamlined development and maintenance.</p>
+      <p>All of these enhancements were freely available to the public, making it easier for anyone to understand U.S. federal spending.</p>
+    </div>
+  </section>
+
+  <figure class="case-feedback">
+    <blockquote cite={article}>Government spending data <span>has never looked so good</span></blockquote>
+    <figcaption><a href={article}>Michael Morisy, Global Investigative Journalism Network, October 1, 2018</a></figcaption>
+  </figure>
+
+  <section class="case-band wash lessons">
+    <h2>Lessons Learned</h2>
+    <section>
+      <h3>Anticipate unusual and incomplete data</h3>
+      <p>Real data is messy. Always consider situations when bad data can disrupt the ideal design and create fallbacks that keep the page useful. With large data sets, if it can go wrong, it will go wrong.</p>
+    </section>
+    <section>
+      <h3>Build each section around a question</h3>
+      <p>I learned to use the reader’s question to decide which fields belonged together. The agency, recipient, and dates helped someone answer “Is this the award I’m looking for?” The financial figures answered “Which amount should I quote?” Once each section had a clear purpose, designers and engineers had a shared way to decide where a new field belonged and when it needed a section of its own.</p>
+    </section>
+    <section>
+      <h3>Assume the next logical step</h3>
+      <p>When designing a page meant to present data, ask, “What would someone do with this data?” and then design for their ultimate goal. For example, consider obligations and outlays. Simply presenting the data in a table would satisfy the requirement to disclose those amounts, but the next question after seeing those figures is likely to be, “How much of the committed money remains unpaid?” Show them.</p>
+    </section>
+  </section>
+</article>

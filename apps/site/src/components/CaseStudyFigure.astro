@@ -1,80 +1,106 @@
 ---
+import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 
 interface Props {
-  size: "large" | "medium" | "small";
-  caption: string;
-  source?: string;
-  image?: {
-    asset: ImageMetadata;
-    alt: string;
-  };
+  asset: ImageMetadata;
+  alt: string;
+  caption?: string;
+  variant?: "overview" | "legacy" | "photo" | "full" | "sidebar" | "control" | "chart" | "record";
+  width?: number;
+  angle?: number;
+  ratio?: string;
+  searchCrop?: boolean;
 }
 
-const { size, caption, source, image } = Astro.props;
+const { asset, alt, caption, variant = "chart", width = 720, angle = 232, ratio = "auto", searchCrop = false } = Astro.props;
+const widths = [400, 720, 1080, 1440].filter(w => w < Math.min(asset.width, width * 2));
+widths.push(Math.min(asset.width, width * 2));
 ---
-<figure class:list={["case-figure", size]}>
-  <div class="case-figure__stage">
-    {image ? (
-      <img
-        class="case-figure__image"
-        src={image.asset.src}
-        width={image.asset.width}
-        height={image.asset.height}
-        alt={image.alt}
-        loading="lazy"
-        decoding="async"
-        style={`--image-ratio: ${image.asset.width / image.asset.height}`}
+<figure class:list={["case-figure", variant, { "search-crop": searchCrop }]} style={`--width: ${width}px; --angle: ${angle}deg; --ratio: ${ratio}`}>
+  <div class="stage">
+    <a href={asset.src} aria-label={`View full image. ${alt}`}>
+      <Image
+        src={asset}
+        alt={alt}
+        widths={widths}
+        sizes={`(max-width: ${width}px) 100vw, ${width}px`}
+        format="webp"
+        quality={variant === "photo" ? 85 : 95}
+        loading={variant === "overview" ? "eager" : "lazy"}
       />
-    ) : <slot />}
+    </a>
   </div>
-  <figcaption>
-    {caption}
-    {source && <small>{source}</small>}
-  </figcaption>
+  {caption && <figcaption>{caption}</figcaption>}
 </figure>
 
 <style>
   .case-figure {
-    display: grid;
-    grid-template-rows: var(--figure-height) auto;
-    min-width: 0;
     margin: 0;
-    padding-block: var(--case-figure-spacing);
-    --figure-height: clamp(19rem, 44vw, 40rem);
-  }
-  .medium { --figure-height: clamp(15rem, 27vw, 22rem); }
-  .small { --figure-height: clamp(11rem, 21vw, 15rem); }
-  .case-figure__stage {
-    display: grid;
-    place-items: center;
-    container-type: size;
     min-width: 0;
-    padding: clamp(0.75rem, 2vw, 1.5rem);
-    background: var(--case-figure-bg);
+    --shadow: 0 4px 10px rgb(0 0 0 / 25%);
   }
-  .case-figure__image {
+  .stage {
+    padding: var(--figure-inset);
+    border-radius: var(--space-1);
+    background: linear-gradient(var(--angle), var(--blue) 1.58%, var(--rose) 97.95%);
+  }
+  a {
     display: block;
-    width: min(100cqw, calc(100cqh * var(--image-ratio)));
-    height: auto;
+    margin: auto;
+    max-width: var(--width);
+    box-shadow: var(--shadow);
+    cursor: zoom-in;
+    overflow: hidden;
+    position: relative;
   }
+  img { display: block; width: 100%; height: auto; }
   figcaption {
-    min-height: 6rem;
-    padding-block: 0.875rem 1.25rem;
+    color: #383d42;
+    font: 400 0.875rem/1.25rem var(--roboto);
     text-align: center;
-    font-size: 0.875rem;
-    line-height: 1.5;
+    padding: var(--space-3) var(--space-4);
   }
-  figcaption small {
-    display: block;
-    margin-top: 0.25rem;
-    font-size: 0.75rem;
-    color: var(--case-muted);
+  .overview .stage {
+    padding: clamp(2.5rem, 8.333vw, 7.5rem) var(--gutter) 0;
+    border-radius: 0;
+    background: var(--overview-background, linear-gradient(122.91deg, var(--blue) 5.78%, var(--rose) 96.61%));
+    background-blend-mode: color-burn;
+    overflow: clip;
   }
-  @media (max-width: 640px) {
-    .case-figure { --figure-height: clamp(17rem, 82vw, 23rem); }
-    .medium { --figure-height: clamp(12rem, 60vw, 19rem); }
-    .small { --figure-height: auto; }
-    .small .case-figure__stage { container-type: inline-size; }
+  .overview.search-crop a { aspect-ratio: 804 / 581; }
+  .sidebar a { aspect-ratio: 846 / 576; }
+  .legacy a { aspect-ratio: 894 / 953; }
+
+  .record .stage { padding: 0; background: none; }
+  /* Preserve the framing of the original Search export in each view. */
+  :is(.sidebar, .legacy, .search-crop) img {
+    position: absolute;
+    width: 100.06%;
+    left: 0.04%;
+    top: 0.07%;
+    height: 352.5%;
+  }
+  .sidebar img { top: -28.94%; height: 373.91%; }
+  .legacy img { top: -9.66%; left: -4.69%; width: 110.32%; height: 114.96%; }
+
+  .full.search-crop a { aspect-ratio: 846 / 2154; }
+  .full.search-crop img { top: 0.01%; height: 99.99%; }
+  .legacy .stage, .photo .stage, .full .stage { background: none; padding: 0; }
+  .legacy figcaption, .full figcaption, .record figcaption { font-family: inherit; }
+  .legacy figcaption, .record figcaption { color: black; margin-top: var(--space-3); }
+  .photo a, .full a { box-shadow: none; }
+  .photo a { aspect-ratio: 600 / 415; }
+  .photo img { height: 100%; object-fit: cover; }
+  .full { padding-block: var(--space-6); }
+  .full .stage { padding: var(--figure-inset); }
+
+  .control a { aspect-ratio: var(--ratio); }
+  .control img { height: 100%; object-fit: cover; }
+  .control .stage { background: linear-gradient(var(--angle), var(--blue) 3.39%, var(--rose) 94.22%); }
+  @media (max-width: 850px) {
+    .full { padding-block: 0; }
+    .full .stage { padding: 0; }
+    figcaption { padding-inline: 0; }
   }
 </style>

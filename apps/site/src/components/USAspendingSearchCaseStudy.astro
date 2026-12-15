@@ -1,204 +1,246 @@
 ---
 import CaseStudyFigure from "./CaseStudyFigure.astro";
-import "../styles/case-study.css";
-// These crops retain the original Figma export's pixels and give each screenshot its own image box.
-import overview from "../assets/search/overview.webp";
-import filtersAndResults from "../assets/search/filters-and-results.webp";
-import timePeriod from "../assets/search/time-period.webp";
-import currentFilters from "../assets/search/current-filters.webp";
-import resultsTable from "../assets/search/results-table.webp";
-import spendingOverTime from "../assets/search/spending-over-time.webp";
-import spendingByGeography from "../assets/search/spending-by-geography.webp";
+import USAspendingPersonas from "./USAspendingPersonas.astro";
+import USAspendingHero from "./USAspendingHero.astro";
+import searchPage from "../assets/search/search-page.png";
+import legacy from "../assets/search/legacy.webp";
+import summit from "../assets/search/summit.jpg";
+import awardType from "../assets/search/award-type.png";
+import fiscalYear from "../assets/search/fiscal-year.png";
+import industry from "../assets/search/industry.png";
+import category from "../assets/search/category.png";
+import timeline from "../assets/search/timeline.png";
+import geography from "../assets/search/geography.png";
 
-const source = "Original interface design.";
 const feedbackUrl = "https://onevoicecrm.my.site.com/usaspending/s/question/0D53d000005SK2HCAW/look-and-feel-of-search-page";
+
+const filters = [
+  {
+    asset: awardType,
+    title: "Award type",
+    text: "I grouped award types in a nested list. Some users wanted an entire category, while others needed a single subcategory. Users could select any combination of categories and subcategories.",
+    caption: "The nested award type filter allows users to select any combination of subcategories.",
+    alt: "Checkboxes for entire award categories or individual contract and assistance types.",
+    width: 322,
+    angle: -63.21
+  },
+  {
+    asset: fiscalYear,
+    title: "Time period",
+    text: "A fiscal-year shortcut let someone answer a question about the previous fiscal year without entering dates. The Date Range tab supported investigations with a specific start and end date.",
+    caption: "The time period filter offers quick fiscal year selections in addition to a date range selector.",
+    alt: "Time period panel with fiscal years, quick selections and a Date Range tab.",
+    width: 326,
+    angle: -52.64
+  },
+  {
+    asset: industry,
+    title: "Industry",
+    text: "I paired keyword lookup with a browsable hierarchy of names and codes. Typing “forest” revealed matching classifications in context, so someone could judge which category fit. An analyst who knew the exact code could enter it directly.",
+    caption: "The hierarchical NAICS filter allows users to find categories by code or title in context.",
+    alt: "Industry search showing matching codes for forest within the NAICS hierarchy.",
+    width: 286,
+    ratio: "286 / 586",
+    angle: -64.08
+  }
+];
+
+const summaries = [
+  {
+    asset: category,
+    title: "Spending by Category",
+    text: "let users compare spending across agencies, recipients, and classification codes within their results.",
+    caption: "The spending by category results summary shows a ranking of agencies, recipients, or classification codes.",
+    alt: "Horizontal bars rank awarding agencies by spending, with the Department of Veterans Affairs first.",
+    angle: 235.52
+  },
+  {
+    asset: timeline,
+    title: "Spending Over Time",
+    text: "showed how spending changed from one period to the next.",
+    caption: "The spending over time results summary shows trends over years, quarters, or months.",
+    alt: "A column chart shows spending declining each year from fiscal year 2013 through 2016.",
+    angle: 222.03
+  },
+  {
+    asset: geography,
+    title: "Spending by Geography",
+    text: "showed how spending varied by congressional district or county.",
+    caption: "The spending by geography results summary shows spending amounts by the selected map area.",
+    alt: "A shaded map of the United States shows the distribution of federal spending.",
+    angle: 232.31
+  }
+];
 ---
 
 <article class="case-study">
-  <header class="case-opening">
-    <p class="case-label">USAspending.gov · Search Redesign</p>
-    <h1>Redesigning USAspending.gov's Search Page</h1>
-    <h3>From finding records to understanding federal spending</h3>
-    <p class="case-lede">I redesigned USAspending’s Search page to help people investigate where federal money goes. Filters, detailed records, charts and maps worked together so users could refine a question and explore the results.</p>
-    <dl class="case-facts">
-      <div><dt>Role</dt><dd>Primary designer</dd></div>
-      <div><dt>Focus</dt><dd>Search, filtering and data analysis</dd></div>
-      <div><dt>Launch</dt><dd>2017, with analytical views added over time</dd></div>
-    </dl>
-    <dl class="case-facts case-highlights">
-      <div><dt>Refine searches in context</dt><dd>Keep filters beside the results they affect.</dd></div>
-      <div><dt>Explore spending in different ways</dt><dd>Switch between records, time trends, maps and category comparisons.</dd></div>
-      <div><dt>Find relevant industry codes</dt><dd>Search and browse classifications without needing to know every code.</dd></div>
-    </dl>
-    <figure class="case-feedback">
-      <blockquote>“Just wanted to say how much better the search page is now.”</blockquote>
-      <figcaption>Fransi Dunagan · USAspending Community · December 2017<br /><a href={feedbackUrl}>Read the original feedback</a></figcaption>
-    </figure>
-  </header>
+  <USAspendingHero feature="Search Experience" subtitle="A better way to find federal spending data" />
 
-  <div class="case-lead-figure">
-    <CaseStudyFigure size="large" caption="Final USAspending Search interface design" source={source}
-      image={{ asset: overview, alt: "USAspending Search design with filters on the left and award records on the right." }} />
+  <section class="case-takeaways">
+    <h2>Key Takeaways</h2>
+    <div>
+      <section>
+        <h3>The Problem</h3>
+        <p>The previous search experience was forcing users off-site due to limited filtering capabilities.</p>
+      </section>
+      <section>
+        <h3>The Solution</h3>
+        <p>I designed a solution combining precise filtering capabilities with both granular and high-level analysis views.</p>
+      </section>
+      <section>
+        <h3>The Outcome</h3>
+        <p>The redesign saved users from time-consuming data exporting and external data formatting.</p>
+      </section>
+    </div>
+  </section>
+
+  <CaseStudyFigure variant="overview" searchCrop asset={searchPage} width={1080}
+    alt="USAspending Search with filters at left and a table of matching awards at right." />
+
+  <section class="case-band split opportunity">
+    <div class="case-copy">
+      <h2>THE OPPORTUNITY</h2>
+      <h3>A rare chance to unlock federal procurement data</h3>
+      <p>In 2015, the U.S. Department of the Treasury was working to implement the Digital Accountability and Transparency (DATA) Act of 2014. The law required Treasury to make more federal spending data available on USAspending.gov. It was a rare opportunity to improve a site that hadn’t seen a major update in years.</p>
+      <p>Many organizations relied on USAspending to understand who received federal contracts and how agencies spent procurement dollars. The search experience was central to almost every use case, from looking up a contract by ID to analyzing spending across agencies. A better Search experience could reach both government employees and the general public, making it easier to find the data that powers important research and analysis.</p>
+    </div>
+    <CaseStudyFigure variant="legacy" asset={legacy} width={600}
+      alt="The former USAspending results page with a summary and a limited set of columns."
+      caption="The previous search results page" />
+  </section>
+
+  <section class="case-band split wash challenge">
+    <div class="case-copy">
+      <h2>THE CHALLENGE</h2>
+      <h3>Designing for diverse needs within a complex domain</h3>
+      <p>Federal spending touches every part of the U.S. economy, and people come to USAspending with a wide range of questions.</p>
+      <p>Our research identified two common tasks.</p>
+      <ol>
+        <li>Find a specific record to review.</li>
+        <li>Narrow a set of records to the categories relevant to an analysis.</li>
+      </ol>
+      <p>The core challenge was to accommodate both tasks in a single search experience.</p>
+    </div>
+    <USAspendingPersonas />
+  </section>
+
+  <section class="case-band role">
+    <div class="case-copy">
+      <h2>MY ROLE</h2>
+      <h3>Leading through design within a cross-functional team</h3>
+      <p>As the lead designer, I brought three things to this project:</p>
+      <ol>
+        <li>Expertise in interface design</li>
+        <li>Curiosity about the federal spending process</li>
+        <li>A belief in the importance of transparency in federal spending</li>
+      </ol>
+      <p>I also worked with a talented cross-functional team. I collaborated closely with developers to ensure we could implement the design accurately within our technical constraints. I worked with project managers to plan and carry out the design work within our Agile framework. I leaned on our team’s subject matter experts to help me translate the complexities of federal spending into an intuitive interface. Finally, I worked closely with our clients at Treasury to ensure the design met their requirements throughout the process.</p>
+    </div>
+  </section>
+
+  <section class="case-band split wash discovery">
+    <div class="case-copy">
+      <h2>DISCOVERY</h2>
+      <h3>Revealing a frustrating limitation to procurement analysis</h3>
+      <p>Research and feedback from the USAspending community revealed why people often took their analysis outside the site. In interviews, several participants described downloading entire result sets. Some preferred working in Excel or Tableau. Others exported the data because they couldn’t narrow their results on the site. One participant said, “My only choice is download raw data, then I configure the data on my own.”</p>
+      <p>That distinction changed how I framed the design problem. Some users chose to download the data. Others needed better tools to narrow their results on the site.</p>
+      <p>We found that the initial results often raised new questions. Users needed a way to search broadly, review the results, and then refine their search to find the records they wanted to analyze.</p>
+    </div>
+    <CaseStudyFigure variant="photo" asset={summit} width={600}
+      alt="Members of the public speaking with the USAspending team at a conference booth."
+      caption="Our team engaging with the public at the 2016 DATA Act Summit" />
+  </section>
+
+  <section class="case-band">
+    <div class="case-copy">
+      <h2>EXPLORATION</h2>
+      <h3>Finding a layout that supports emergent inquiries</h3>
+      <p>My early designs used a single search bar with an autocomplete menu. Typing a term like “education” brought up suggested filters.</p>
+      <p>Later, I explored a two-column layout that kept the filters in a persistent sidebar beside the results. This direction showed the most promise. Users could see which filters were active and adjust them while keeping the results in view.</p>
+    </div>
+  </section>
+
+  <section class="case-band split wash solution">
+    <div class="case-copy">
+      <h2>THE SOLUTION</h2>
+      <h3>Unifying data filters, search results, and high-level analysis</h3>
+      <p>The final design featured persistent filters, tables of matching records organized by type, and visualizations summarizing the results. With these tools on one page, users could look up a single record or combine filters to analyze a group of awards. Previously, they had to leave the site to perform that analysis.</p>
+    </div>
+    <CaseStudyFigure variant="full" searchCrop asset={searchPage} width={356}
+      alt="The complete Search layout, from award records to spending summaries and the map."
+      caption="The full view of the search page." />
+  </section>
+
+  <div class="case-decisions">
+    <section class="decision">
+      <div class="case-copy">
+        <h2>KEY DESIGN DECISIONS - 1/3</h2>
+        <h3>Keep the filters beside the results</h3>
+        <p>Users needed access to the filters throughout an investigation. Keeping the filters in a sidebar let users start with a broad search, review the results, and refine their criteria as new questions arose.</p>
+      </div>
+      <CaseStudyFigure variant="sidebar" asset={searchPage} angle={231.52}
+        alt="The filter sidebar beside a sortable table of federal awards."
+        caption="The persistent filter sidebar is always within view beside results." />
+    </section>
+
+    <section class="decision">
+      <div class="case-copy">
+        <h2>Key Design Decisions - 2/3</h2>
+        <h3>Improve filter usability</h3>
+        <p>Research and feedback drew attention to the difficulty of interpreting filters. Users were often unfamiliar with the available options, so I considered what they were likely to know when they opened each filter. Each filter called for a different way to make a selection.</p>
+        <p>Some examples:</p>
+      </div>
+      {filters.map(({ title, text, ...figure }) => (
+        <div class="example">
+          <p><strong>{title}</strong> — {text}</p>
+          <CaseStudyFigure variant="control" {...figure} />
+        </div>
+      ))}
+    </section>
+
+    <section class="decision">
+      <div class="case-copy">
+        <h2>KEY DESIGN DECISIONS - 3/3</h2>
+        <h3>Summarize the results with visualizations</h3>
+        <p>Our research showed that people often wanted to identify patterns in their results. Previously, they had to download large data sets and analyze them manually in another tool.</p>
+        <p>I added three summaries to help users spot patterns in the matching awards.</p>
+      </div>
+      {summaries.map(({ title, text, ...figure }) => (
+        <div class="example">
+          <p><strong>{title}</strong> {text}</p>
+          <CaseStudyFigure variant="chart" {...figure} />
+        </div>
+      ))}
+    </section>
   </div>
 
-  <section class="case-section">
-    <div class="case-prose">
-      <h2>Background</h2>
-      <p>USAspending makes federal spending data available to the public. The previous Search page focused on finding individual records through forms and tables.</p>
-      <p>The redesign aimed to support broader questions: How much did an agency spend? Who received funding? Where did the money go? Users needed ways to explore these questions as well as look up specific records.</p>
+  <section class="case-band wash impact">
+    <div class="case-copy">
+      <h2>IMPACT</h2>
+      <h3>Empowering the public to ask deeper questions about federal spending</h3>
+      <p>The redesigned search experience addressed a major frustration users described. They could now analyze spending patterns without downloading large data sets and performing manual calculations. The new design also made follow-up searches easier. Users could answer questions such as “How much has spending changed year over year?” and “Which parts of the country receive the most funding?” without leaving the site.</p>
+      <p>These improvements made it easier for people to explore federal spending data and understand how the government spent their tax dollars.</p>
     </div>
   </section>
 
-  <section class="case-section">
-    <div class="case-prose">
-      <h2>My Role and Collaboration</h2>
-      <p>I designed the layout, filters, tables, maps and analytical views, from early wireframes through final designs and engineering specifications.</p>
-      <p>I worked with product owners, researchers, subject matter experts and engineers to connect user needs with what the data could support.</p>
-    </div>
-  </section>
+  <figure class="case-feedback">
+    <blockquote cite={feedbackUrl}>Just wanted to say how much better <span>the search page is now.</span></blockquote>
+    <figcaption><a href={feedbackUrl}>Fransi Dunagan · USAspending Community · December 2017</a></figcaption>
+  </figure>
 
-  <section class="case-section">
-    <div class="case-prose">
-      <h2>Design Process</h2>
-      <h3>Research</h3>
-      <p>I reviewed the existing site and other data-analysis tools. Subject matter experts helped me understand the spending measures, record structures and data limitations that would shape the design.</p>
-    </div>
-    <CaseStudyFigure size="small" caption="Research, collaborative exploration and user feedback informed the designs prepared for engineering." source="Reconstructed from the project process.">
-      <ol class="case-diagram">
-        <li><strong>Research</strong><span>Legacy review and subject matter expert input</span></li>
-        <li><strong>Explore and refine</strong><span>Team sketches, wireframes and open beta feedback</span></li>
-        <li><strong>Prepare for rollout</strong><span>Specifications, engineering handoff and phased release</span></li>
-      </ol>
-    </CaseStudyFigure>
-    <div class="case-prose">
-      <h3>Initial Design Round</h3>
-      <p>Team sketching sessions helped us explore layouts and agree on a direction. I developed wireframes connecting filters, spending summaries, charts, maps and a configurable results table.</p>
-
-      <h3>Feedback and Refinement</h3>
-      <p>We shared early concepts through an open beta and invited existing users to comment. Confusion around terminology and specialized filters reinforced the need for explanations and browsable classifications.</p>
-
-      <h3>Engineering Handoff and Rollout</h3>
-      <p>I delivered detailed designs, specifications and interaction demonstrations, then supported engineering during implementation. Technical constraints required a table-first launch, with analytical views added in later releases.</p>
-    </div>
-  </section>
-
-  <section class="case-section case-decisions">
-    <div class="case-prose"><h2>Key Design Decisions</h2></div>
-
-    <section class="case-decision">
-      <div class="case-prose">
-        <h3>01 / Keep filters and results together</h3>
-        <p>Searching often involved reviewing results, adjusting filters and trying again. I placed filters in a sidebar beside the results so users could repeat that process without opening a form over their work.</p>
-      <p>Visible filter selections kept the current query available for review.</p>
-      <p>The sidebar left less room for results, but I prioritized keeping search controls accessible during repeated refinement.</p>
-      </div>
-      <CaseStudyFigure size="large" caption="Filters remain beside results so users can refine a search while reviewing what it returns." source={source}
-        image={{ asset: filtersAndResults, alt: "Filter sidebar and spending results within the same workspace." }} />
+  <section class="case-band wash lessons">
+    <h2>Lessons Learned</h2>
+    <section>
+      <h3>Design for both simple and complex searches</h3>
+      <p>A person with an award ID already knows what a successful search looks like. A person investigating district spending may discover their next question only after seeing the results. Trying to support the widest range of use cases can make the simplest tasks harder. Keeping both kinds of searches in mind throughout the design process helped me create a more versatile solution.</p>
     </section>
-
-    <section class="case-decision">
-      <div class="case-prose">
-        <h3>02 / Make complex filters easier to use</h3>
-        <p>Some filters required knowledge of federal spending terminology. I kept familiar terms for experienced users and added explanations to help others understand their options.</p>
-      <p>For industry classifications, I combined keyword search with a browsable hierarchy. Users could find a known code, see its broader category and discover related codes they might otherwise miss.</p>
-      </div>
-      <CaseStudyFigure size="large" caption="Keyword matches appear within the industry hierarchy, helping users discover relevant codes and understand their broader categories.">
-        <div class="case-annotation">
-          <div class="case-placeholder">NAICS filter screenshot</div>
-          <div>
-            <h4>Searching codes in the context of their hierarchy</h4>
-            <dl>
-              <div><dt>Find relevant matches</dt><dd>Keyword matching highlights related labels, supporting discovery without requiring an exact industry code.</dd></div>
-              <div><dt>Understand broader categories</dt><dd>The visible parent chain helps users recognize broader classifications that may fit their question.</dd></div>
-              <div><dt>Explore related branches</dt><dd>Matching terms appear across branches, revealing other classifications that may be relevant to the search.</dd></div>
-            </dl>
-          </div>
-        </div>
-      </CaseStudyFigure>
-      <div class="case-prose">
-        <p>Fiscal-year shortcuts supported common time selections, while a date-range option allowed more specific searches. Clear labels, search suggestions and visible selections helped users keep track of their choices.</p>
-      </div>
-      <CaseStudyFigure size="medium" caption="Fiscal-year shortcuts support common selections, while a date-range option allows more specific periods." source={source}
-        image={{ asset: timePeriod, alt: "Time Period filter with fiscal-year shortcuts and a Date Range tab." }} />
-      <div class="case-figure-pair">
-        <CaseStudyFigure size="medium" caption="A help entry point beside the keyword control makes guidance available where users begin their search.">
-          <div class="case-placeholder">Keyword search with help entry point</div>
-        </CaseStudyFigure>
-        <CaseStudyFigure size="medium" caption="Visible selections keep the current search criteria available for review and adjustment." source={source}
-          image={{ asset: currentFilters, alt: "Current Filters area listing fiscal years and award type selections." }} />
-      </div>
+    <section>
+      <h3>Respect established conventions</h3>
+      <p>We considered simplifying federal spending terminology to make the page more approachable. I learned why some terms were worth preserving. Place of performance, for example, has a meaning that location alone can’t convey. A recipient can be headquartered in one district and perform the work in another. Keeping the established term and explaining it at the point of selection serves both the analyst who recognizes it and the newcomer who needs to understand the distinction.</p>
     </section>
-
-    <section class="case-decision">
-      <div class="case-prose">
-        <h3>03 / Connect detailed records with broader analysis</h3>
-        <p>A table helped users inspect individual records. Charts and maps helped them investigate patterns across time, locations and spending categories.</p>
-      <p>I designed these views around the same filtered results, allowing users to explore the data without first downloading it and building their own charts. Configurable table columns also let users bring relevant fields into view.</p>
-      </div>
-      <CaseStudyFigure size="large" caption="A sortable table supports detailed inspection, with additional columns available for different analytical needs." source={source}
-        image={{ asset: resultsTable, alt: "Sortable results table with award type tabs and additional columns." }} />
-      <CaseStudyFigure size="medium" caption="Charts and maps provide complementary ways to examine patterns within the filtered results." source={source}>
-        <div class="case-analysis-pair">
-          <img src={spendingOverTime.src} width={spendingOverTime.width} height={spendingOverTime.height} loading="lazy" decoding="async" alt="Spending Over Time bar chart." />
-          <img src={spendingByGeography.src} width={spendingByGeography.width} height={spendingByGeography.height} loading="lazy" decoding="async" alt="Spending by Geography map of the United States." />
-        </div>
-      </CaseStudyFigure>
+    <section>
+      <h3>Usability starts with the quality of the data</h3>
+      <p>Designing Search taught me that a filter is only as useful as the data behind it. Someone can select the right district and still miss a relevant contract if an agency recorded the wrong place of performance. USAspending’s relaunch helped give the public a fuller picture of federal spending as part of a government-wide effort to expand reporting and raise data quality standards. Improving that quality is ongoing work, and I’ve come to see gaps in search results as a design concern worth investigating with the people who report and maintain the records.</p>
     </section>
   </section>
-
-  <section class="case-section">
-    <div class="case-prose">
-      <h2>Evaluation and Outcome</h2>
-      <p>The redesigned Search page brought filtering, records and visual analysis into one public workspace. It supported both specific lookups and broader spending investigations.</p>
-      <p>Community feedback praised the organization of search options and the ability to move between results and graphs. This provided positive feedback on the experience, though we did not establish a measured improvement in search speed or accuracy.</p>
-    </div>
-    <CaseStudyFigure size="small" caption="The initial release prioritized filters and table-based results, while the broader design guided the addition of analytical views." source="Reconstructed from the project process.">
-      <ol class="case-diagram case-diagram--two">
-        <li><strong>Initial release</strong><span>Filters and detailed records table</span></li>
-        <li><strong>Later releases</strong><span>Time, geographic and category views</span></li>
-      </ol>
-    </CaseStudyFigure>
-  </section>
-
-  <section class="case-section">
-    <div class="case-prose">
-      <h2>Reflections &amp; Lessons Learned</h2>
-      <h3>Powerful tools need guidance</h3>
-      <p>Novice users searching for construction spending in Virginia often entered both terms as keywords. Location filters and industry codes could define the relevant records more precisely, but users needed help recognizing when to use them.</p>
-      <p>I learned that offering detailed controls also means explaining how they support a person’s question.</p>
-
-      <h3>Explain limits when they affect the user</h3>
-      <p>A contract labeled “office supplies” could contain a transaction for “pencils” without appearing in a keyword search for pencils. A separate transaction search supported that deeper investigation.</p>
-      <p>Downloads could also take time to prepare. I designed a status tab to explain the wait and provide the file when ready. These cases reinforced the need to make system behavior understandable.</p>
-
-      <h3>Keep delivery stages clear</h3>
-      <p>The table-first launch taught me to separate the intended experience from what could ship immediately. Working with engineering and the client helped us define an initial release while keeping a shared direction for later improvements.</p>
-    </div>
-    <CaseStudyFigure size="small" caption="A term found within a transaction may be absent from its parent contract record, making the level of search important to discovery." source="Reconstructed explanatory example.">
-      <ul class="case-diagram case-diagram--two">
-        <li><strong>Contract record</strong><span>Office supplies</span></li>
-        <li><strong>Transaction description</strong><span>Pencils</span></li>
-      </ul>
-    </CaseStudyFigure>
-  </section>
-
-  <section class="case-section">
-    <div class="case-prose">
-      <h2>What I’d Refine Today</h2>
-      <h3>Offer useful starting points</h3>
-      <p>Add example searches and short tutorials showing how filters work together.</p>
-
-      <h3>Create a clearer overview</h3>
-      <p>Bring key totals and related charts closer together so users can assess their results before exploring individual records.</p>
-
-      <h3>Support time comparisons</h3>
-      <p>Help users compare spending across periods, with clear labels explaining the dates and spending measures involved.</p>
-      <p class="case-disclosure">AI-assisted tools helped organize and edit this case study. The work, decisions and recollections described are my own.</p>
-    </div>
-  </section>
-
-  <footer class="case-closing">
-    <a href="/work">← Back to selected work</a>
-    <a href="/contact">Let’s talk</a>
-  </footer>
 </article>

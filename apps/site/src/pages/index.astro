@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import awardActivity from "../assets/award-details/contract-activity.png";
 import { projectHighlights } from "../data/projects";
 import Badge from "@portfolio/ui/components/Badge.astro";
 import Button from "@portfolio/ui/components/Button.astro";
@@ -19,7 +20,7 @@ const hero = {
 
 const mockFeatureCards = [
   { title: "USAspending.gov Search", subtitle: "Designing a search and analysis experience for one of the largest public spending datasets in the United States.", imageUrl: "https://raw.githubusercontent.com/AGuyNamedMarco/aguynamedmarco.github.io/main/assets/figma-exports/USA%20Spending%20Search_final.png", icon: "US", href: "/work/usaspending-search" },
-  { title: "Wellness Spots", subtitle: "Find calm spaces, classes, and recovery-focused experiences.", imageUrl: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1200&q=80", icon: "WS", href: "#" },
+  { title: "USAspending.gov Award Details", subtitle: "Telling a clearer story about how government projects are funded.", imageUrl: awardActivity.src, icon: "US", href: "/work/usaspending-details/" },
   { title: "Food Trails", subtitle: "Taste chef-driven picks and neighborhood favorites worth the wait.", imageUrl: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80", icon: "FT", href: "#" },
   { title: "Night Views", subtitle: "Catch skyline moments and after-dark routes with the best vantage points.", imageUrl: "https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=1200&q=80", icon: "NV", href: "#" },
   { title: "Art Routes", subtitle: "Tour galleries, murals, and contemporary exhibits across the city.", imageUrl: "https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?auto=format&fit=crop&w=1200&q=80", icon: "AR", href: "#" }

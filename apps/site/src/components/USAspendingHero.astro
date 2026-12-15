@@ -1,0 +1,23 @@
+---
+import divider from "../assets/search/divider.svg";
+
+interface Props {
+  feature: string;
+  subtitle: string;
+  showDivider?: boolean;
+}
+
+const { feature, subtitle, showDivider = true } = Astro.props;
+---
+
+<header class="case-hero">
+  <p class="case-label">CASE STUDY</p>
+  <h1>Redesigning <span>the USAspending.gov</span> {feature}</h1>
+  <p class="case-subtitle">{subtitle}</p>
+  {showDivider && <img class="case-divider" src={divider.src} alt="" />}
+  <dl class="case-facts">
+    <div><dt>Role</dt><dd><span aria-hidden="true">/</span> Lead Designer</dd></div>
+    <div><dt>Client</dt><dd><span aria-hidden="true">/</span> Department of the Treasury</dd></div>
+    <div><dt>Launch</dt><dd><span aria-hidden="true">/</span> 2017</dd></div>
+  </dl>
+</header>

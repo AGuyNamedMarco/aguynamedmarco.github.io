@@ -1,6 +1,22 @@
 # Portfolio project status
 
-Updated: 2026-11-18
+Updated: 2026-12-14
+
+## Award Details case study — current 1440px design
+
+- Rebuilt `/work/usaspending-details/` from the full-resolution `case-study_usas-detailed_fullpage.png` in Marco’s ZIP, the export of the Details page’s Main -1440px frame. The export supersedes the earlier layout based on Search and Notion. Both projects remain linked from Featured Work and the Work index.
+- Restored the Treasury artwork, cream and blue gradients, earlier USAspending record, three stacked research images, four whiteboard sketches, full page and four chart figures. The hero uses a background recovered from the flattened export, with live HTML text. The seven research and whiteboard images were cleared by Marco for public use.
+- Used Marco’s three replacement takeaways verbatim and corrected the earlier site caption. Kept grammar fixes and the distinction between IDV orders and subawards. Review portfolio claims before publication.
+- Checked the development preview and production build against the 1440px export. Astro check, all nine routes, internal links, image loading and 13 Chromium viewport widths passed. Axe reported no violations on either case study at 390px or 1440px.
+- Review branch only. No production deployment requested.
+
+## Search case study — Figma implementation
+
+- Rebuilt `/work/usaspending-search/` from the [Search desktop frame](https://www.figma.com/design/by1dNRDQ4Po9vYxDdetk4e/?node-id=500-222). The earlier mobile example informed the stacked navigation and 24px gutters. Mobile uses the desktop narrative and figures.
+- Used local variable fonts and the original Figma visuals. Each screenshot opens at full size so small labels, tables, and charts remain readable. Removed location metadata from the summit photograph.
+- The editorial layout is opt-in. Work links to the homepage’s Featured Work section, which already includes Search. About and Contact still use sample identity and contact details.
+- Review on `staging/portfolio-review` before merging to production. The implementation follows the Figma copy with minor grammar and caption fixes. Portfolio claims still need editorial approval.
+- Local validation passed with npm ci, npm run check, npm run build, and Chromium layout and link checks. Automated axe checks covered 390px and 1440px.
 
 ## Desktop footer
 
@@ -55,7 +71,7 @@ The Astro workspace replaced the older Jekyll source, which remains in Git histo
 - Replace mock featured cards, sample projects, and unsupported sample metrics
 - Populate homepage Work History and About Me
 - Replace About/Contact identity and contact placeholders; add real resume link
-- Review the Search draft and replace the remaining image placeholders
+- Review the Search implementation and portfolio claims before publishing
 - Develop Govini library/templates case study; third case study remains deferred
 - Verify browser interactions, responsiveness, and accessibility
 - Local validation passed: npm ci, npm run check (0 errors/warnings), npm run build (8 pages)

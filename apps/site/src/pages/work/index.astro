@@ -1,6 +1,24 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { caseStudies } from "../../data/projects";
+
+const studies = [
+  {
+    slug: "usaspending-search",
+    title: "USAspending.gov Search",
+    summary: "Helping people find federal awards and analyze spending by category, time, and geography.",
+    role: "Lead Designer",
+    timeline: "2017"
+  },
+  {
+    slug: "usaspending-details",
+    title: "USAspending.gov Award Details",
+    summary: "Showing who received an award, how much the government committed, and what it paid over time.",
+    role: "Lead Designer",
+    timeline: "2017"
+  },
+  ...caseStudies
+];
 ---
 <BaseLayout
   title="Work | Case Studies"
@@ -12,7 +30,7 @@ import { caseStudies } from "../../data/projects";
     <p class="meta">Selected product design projects with measurable outcomes.</p>
     <ul class="case-study-list">
       {
-        caseStudies.map((study) => (
+        studies.map((study) => (
           <li>
             <p class="meta">{study.role} - {study.timeline}</p>
             <h2>
