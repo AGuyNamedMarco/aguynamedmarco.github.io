@@ -6,23 +6,24 @@ interface Props {
   asset: ImageMetadata;
   alt: string;
   caption?: string;
-  variant?: "overview" | "legacy" | "photo" | "full" | "sidebar" | "control" | "chart";
+  variant?: "overview" | "legacy" | "photo" | "full" | "sidebar" | "control" | "chart" | "record" | "amounts";
   width?: number;
   angle?: number;
   ratio?: string;
+  searchCrop?: boolean;
 }
 
-const { asset, alt, caption, variant = "chart", width = 720, angle = 232, ratio = "auto" } = Astro.props;
+const { asset, alt, caption, variant = "chart", width = 720, angle = 232, ratio = "auto", searchCrop = false } = Astro.props;
 const widths = [400, 720, 1080, 1440].filter(w => w < Math.min(asset.width, width * 2));
 widths.push(Math.min(asset.width, width * 2));
 ---
-<figure class:list={["case-figure", variant]} style={`--width: ${width}px; --angle: ${angle}deg; --ratio: ${ratio}`}>
+<figure class:list={["case-figure", variant, { "search-crop": searchCrop }]} style={`--width: ${width}px; --angle: ${angle}deg; --ratio: ${ratio}`}>
   <div class="stage">
     <a href={asset.src} aria-label={`View full image. ${alt}`}>
       <Image
         src={asset}
         alt={alt}
-        widths={widths}
+        widths={variant === "amounts" ? [asset.width] : widths}
         sizes={`(max-width: ${width}px) 100vw, ${width}px`}
         format="webp"
         quality={variant === "photo" ? 85 : 95}
@@ -67,10 +68,19 @@ widths.push(Math.min(asset.width, width * 2));
     overflow: clip;
   }
   .overview a { aspect-ratio: 804 / 581; }
+  .overview img { position: absolute; top: 0; }
   .sidebar a { aspect-ratio: 846 / 576; }
   .legacy a { aspect-ratio: 894 / 953; }
-  /* Use the same uncropped Search export at three different scroll positions. */
-  :is(.overview, .sidebar, .legacy, .full) img {
+
+  .record .stage { padding: 0; background: none; }
+  .record a { aspect-ratio: 1; }
+  .record img { object-fit: cover; height: 100%; object-position: top; }
+  /* Award Amounts occupies the left column of the 684 × 2048 design export. */
+  .amounts a { aspect-ratio: 330 / 340; }
+  .amounts img { position: absolute; width: calc(684 / 330 * 100%); transform: translate(-2.78%, -10.45%); }
+
+  /* Preserve the framing of the original Search export in each view. */
+  :is(.sidebar, .legacy, .search-crop) img {
     position: absolute;
     width: 100.06%;
     left: 0.04%;
@@ -79,7 +89,9 @@ widths.push(Math.min(asset.width, width * 2));
   }
   .sidebar img { top: -28.94%; height: 373.91%; }
   .legacy img { top: -9.66%; left: -4.69%; width: 110.32%; height: 114.96%; }
-  .full img { top: 0.01%; height: 99.99%; }
+
+  .full.search-crop a { aspect-ratio: 846 / 2154; }
+  .full.search-crop img { top: 0.01%; height: 99.99%; }
   .legacy .stage, .photo .stage, .full .stage { background: none; padding: 0; }
   .legacy figcaption, .full figcaption { font-family: inherit; }
   .legacy figcaption { color: black; margin-top: var(--space-3); }
@@ -88,7 +100,7 @@ widths.push(Math.min(asset.width, width * 2));
   .photo img { height: 100%; object-fit: cover; }
   .full { padding-block: var(--space-6); }
   .full .stage { padding: var(--figure-inset); }
-  .full a { aspect-ratio: 846 / 2154; }
+
   .control a { aspect-ratio: var(--ratio); }
   .control img { height: 100%; object-fit: cover; }
   .control .stage { background: linear-gradient(var(--angle), var(--blue) 3.39%, var(--rose) 94.22%); }

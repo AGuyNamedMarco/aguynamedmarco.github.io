@@ -1,0 +1,36 @@
+---
+import professional from "../assets/search/professional.svg";
+import occasional from "../assets/search/occasional.svg";
+import investigator from "../assets/search/investigator.svg";
+
+const personas = [
+  {
+    icon: professional,
+    title: "Professional Researcher",
+    goal: "Wants to answer a question or identify a spending trend for an organization or client, often to inform a business or financial decision."
+  },
+  {
+    icon: occasional,
+    title: "Occasional Researcher",
+    goal: "Wants to understand spending in a district or on a particular topic and explain it to someone else."
+  },
+  {
+    icon: investigator,
+    title: "Investigator",
+    goal: "Wants to follow a lead or verify a claim about possible waste, fraud, or misuse."
+  }
+];
+---
+
+<figure class="personas">
+  {personas.map(({ icon, title, goal }) => (
+    <div class="persona">
+      <div class="persona-icon"><img src={icon.src} alt="" /></div>
+      <div>
+        <h3>{title}</h3>
+        <p>{goal}</p>
+      </div>
+    </div>
+  ))}
+  <figcaption>Target Personas</figcaption>
+</figure>

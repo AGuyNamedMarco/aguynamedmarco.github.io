@@ -1,11 +1,9 @@
 ---
 import CaseStudyFigure from "./CaseStudyFigure.astro";
-import divider from "../assets/search/divider.svg";
+import USAspendingPersonas from "./USAspendingPersonas.astro";
+import USAspendingHero from "./USAspendingHero.astro";
 import searchPage from "../assets/search/search-page.png";
 import legacy from "../assets/search/legacy.webp";
-import professional from "../assets/search/professional.svg";
-import occasional from "../assets/search/occasional.svg";
-import investigator from "../assets/search/investigator.svg";
 import summit from "../assets/search/summit.jpg";
 import awardType from "../assets/search/award-type.png";
 import fiscalYear from "../assets/search/fiscal-year.png";
@@ -15,24 +13,6 @@ import timeline from "../assets/search/timeline.png";
 import geography from "../assets/search/geography.png";
 
 const feedbackUrl = "https://onevoicecrm.my.site.com/usaspending/s/question/0D53d000005SK2HCAW/look-and-feel-of-search-page";
-
-const personas = [
-  {
-    icon: professional,
-    title: "Professional Researcher",
-    goal: "Wants to answer a question or identify a spending trend for an organization or client, often to inform a business or financial decision."
-  },
-  {
-    icon: occasional,
-    title: "Occasional Researcher",
-    goal: "Wants to understand spending in a district or on a particular topic and explain it to someone else."
-  },
-  {
-    icon: investigator,
-    title: "Investigator",
-    goal: "Wants to follow a lead or verify a claim about possible waste, fraud, or misuse."
-  }
-];
 
 const filters = [
   {
@@ -94,17 +74,7 @@ const summaries = [
 ---
 
 <article class="case-study">
-  <header class="case-hero">
-    <p class="case-label">CASE STUDY</p>
-    <h1>Redesigning <span>the USAspending.gov</span> Search Experience</h1>
-    <p class="case-subtitle">A better way to find federal spending data</p>
-    <img class="case-divider" src={divider.src} alt="" />
-    <dl class="case-facts">
-      <div><dt>Role</dt><dd><span aria-hidden="true">/</span> Lead Designer</dd></div>
-      <div><dt>Client</dt><dd><span aria-hidden="true">/</span> Department of the Treasury</dd></div>
-      <div><dt>Launch</dt><dd><span aria-hidden="true">/</span> 2017</dd></div>
-    </dl>
-  </header>
+  <USAspendingHero feature="Search Experience" subtitle="A better way to find federal spending data" />
 
   <section class="case-takeaways">
     <h2>Key Takeaways</h2>
@@ -124,7 +94,7 @@ const summaries = [
     </div>
   </section>
 
-  <CaseStudyFigure variant="overview" asset={searchPage} width={1080}
+  <CaseStudyFigure variant="overview" searchCrop asset={searchPage} width={1080}
     alt="USAspending Search with filters at left and a table of matching awards at right." />
 
   <section class="case-band split opportunity">
@@ -151,18 +121,7 @@ const summaries = [
       </ol>
       <p>The core challenge was to accommodate both tasks in a single search experience.</p>
     </div>
-    <figure class="personas">
-      {personas.map(({ icon, title, goal }) => (
-        <div class="persona">
-          <div class="persona-icon"><img src={icon.src} alt="" /></div>
-          <div>
-            <h3>{title}</h3>
-            <p>{goal}</p>
-          </div>
-        </div>
-      ))}
-      <figcaption>Target Personas</figcaption>
-    </figure>
+    <USAspendingPersonas />
   </section>
 
   <section class="case-band role">
@@ -207,7 +166,7 @@ const summaries = [
       <h3>Unifying data filters, search results, and high-level analysis</h3>
       <p>The final design featured persistent filters, tables of matching records organized by type, and visualizations summarizing the results. With these tools on one page, users could look up a single record or combine filters to analyze a group of awards. Previously, they had to leave the site to perform that analysis.</p>
     </div>
-    <CaseStudyFigure variant="full" asset={searchPage} width={356}
+    <CaseStudyFigure variant="full" searchCrop asset={searchPage} width={356}
       alt="The complete Search layout, from award records to spending summaries and the map."
       caption="The full view of the search page." />
   </section>

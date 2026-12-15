@@ -2,6 +2,13 @@
 
 Updated: 2026-12-14
 
+## Award Details case study
+
+- Added `/work/usaspending-details/` to Featured Work and listed both USAspending projects on `/work/`. Both case studies now share the editorial layout, hero, persona list, and figure component.
+- Used the [proofread Award Details copy](https://app.notion.com/p/429169c4b54381d78bd0e6ee47a1d0c6), original award design exports, and the existing FPDS example. The Discovery section uses the public summit photo. Exploration shows a labeled reconstruction of the two-column layout. The design examples contain illustrative data.
+- The Figma plan limit prevented a direct comparison with the Details frame. Review the visual substitutions and portfolio claims before publishing. No production merge requested.
+- Local checks passed for all nine routes. Tested both case studies in Chromium at 13 widths from 320px through 1920px, including image loading, navigation, and skip links. Axe reported no violations at 390px and 1440px. Search screenshots at those widths matched the previous implementation pixel for pixel.
+
 ## Search case study — Figma implementation
 
 - Rebuilt `/work/usaspending-search/` from the [Search desktop frame](https://www.figma.com/design/by1dNRDQ4Po9vYxDdetk4e/?node-id=500-222). The earlier mobile example informed the stacked navigation and 24px gutters. Mobile uses the desktop narrative and figures.
