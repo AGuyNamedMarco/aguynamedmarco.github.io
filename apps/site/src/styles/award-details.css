@@ -1,0 +1,37 @@
+/* Palette and artwork from the Details desktop frame. */
+.award-details {
+  --blue: #cce4ea;
+  --rose: #fff3e6;
+  --figure-inset: clamp(1rem, 3.75vw, 1.875rem);
+  --overview-background:
+    linear-gradient(180deg, white, #d5d5d5 24%, #aaa 45%, #737373 70%, #323232 90%, #111219),
+    linear-gradient(120deg, var(--rose) 6%, var(--blue) 96%);
+}
+.award-details .case-hero {
+  background: #e4e8df url("../assets/award-details/treasury-backdrop.webp") center / cover no-repeat;
+  background-blend-mode: normal;
+}
+.award-details .case-hero h1 { font-weight: 750; letter-spacing: -0.025em; }
+.award-details .case-subtitle { letter-spacing: -0.026em; }
+.award-details .case-takeaways { border: 0; }
+.award-details .case-takeaways > div { max-width: 67.5rem; }
+.award-details .case-takeaways section { background: #f2f2f2; }
+.award-details .case-takeaways p { font-size: 1rem; line-height: 1.5875; }
+.award-details .wash,
+.award-details .case-decisions .stage { background: linear-gradient(120deg, var(--rose) 6%, var(--blue) 96%); }
+.award-details .case-copy li + li { margin-top: 1.5875em; }
+.award-details .case-copy li::marker { font-weight: 700; }
+.award-details .case-decisions {
+  gap: var(--decision-space);
+  padding-bottom: clamp(3rem, 7.78vw, 7rem);
+}
+.award-details .decision + .decision { gap: var(--space-4); }
+.award-details .decision .example { margin-top: clamp(1rem, 5vw, 4.5rem); }
+.award-details .case-decisions figcaption { padding-bottom: 0; }
+
+@media (min-width: 851px) {
+  .award-details .case-hero { padding-bottom: clamp(5rem, 11.4vw, 10.25rem); }
+  .award-details .discovery { padding-block: var(--decision-space); }
+  .award-details .exploration { padding-block: calc(var(--section-space) + 0.625rem); }
+  .award-details .solution .full { padding-block: 0; --figure-inset: 2.5rem; }
+}

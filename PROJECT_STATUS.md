@@ -2,12 +2,13 @@
 
 Updated: 2026-12-14
 
-## Award Details case study
+## Award Details case study — current 1440px design
 
-- Added `/work/usaspending-details/` to Featured Work and listed both USAspending projects on `/work/`. Both case studies now share the editorial layout, hero, persona list, and figure component.
-- Used the [proofread Award Details copy](https://app.notion.com/p/429169c4b54381d78bd0e6ee47a1d0c6), original award design exports, and the existing FPDS example. The Discovery section uses the public summit photo. Exploration shows a labeled reconstruction of the two-column layout. The design examples contain illustrative data.
-- The Figma plan limit prevented a direct comparison with the Details frame. Review the visual substitutions and portfolio claims before publishing. No production merge requested.
-- Local checks passed for all nine routes. Tested both case studies in Chromium at 13 widths from 320px through 1920px, including image loading, navigation, and skip links. Axe reported no violations at 390px and 1440px. Search screenshots at those widths matched the previous implementation pixel for pixel.
+- Rebuilt `/work/usaspending-details/` from the full-resolution `case-study_usas-detailed_fullpage.png` in Marco’s ZIP, the export of the Details page’s Main -1440px frame. The export supersedes the earlier layout based on Search and Notion. Both projects remain linked from Featured Work and the Work index.
+- Restored the Treasury artwork, cream and blue gradients, earlier USAspending record, three stacked research images, four whiteboard sketches, full page and four chart figures. The hero uses a background recovered from the flattened export, with live HTML text. The seven research and whiteboard images were cleared by Marco for public use.
+- Used Marco’s three replacement takeaways verbatim and corrected the earlier site caption. Kept grammar fixes and the distinction between IDV orders and subawards. Review portfolio claims before publication.
+- Checked the development preview and production build against the 1440px export. Astro check, all nine routes, internal links, image loading and 13 Chromium viewport widths passed. Axe reported no violations on either case study at 390px or 1440px.
+- Review branch only. No production deployment requested.
 
 ## Search case study — Figma implementation
 

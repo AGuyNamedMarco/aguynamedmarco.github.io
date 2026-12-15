@@ -1,0 +1,69 @@
+---
+import { Image } from "astro:assets";
+import synthesis from "../assets/award-details/research-synthesis-board.png";
+import interview from "../assets/award-details/remote-usability-interview.png";
+import insights from "../assets/award-details/airtable-research-insights.png";
+import overview from "../assets/award-details/whiteboard-agency-overview.png";
+import navy from "../assets/award-details/whiteboard-navy-dashboard.png";
+import details from "../assets/award-details/whiteboard-award-details.png";
+import layout from "../assets/award-details/whiteboard-agency-layout.png";
+
+interface Props {
+  sketches?: boolean;
+}
+
+const { sketches = false } = Astro.props;
+const images = sketches ? [
+  [overview, "Agency overview with a spending breakdown and an awards table."],
+  [navy, "Department of the Navy dashboard with trend lines and a timeline."],
+  [details, "Award details sketch pairing a funding chart with a transaction history."],
+  [layout, "Two-column agency layout with funding trends and category breakdowns."]
+] as const : [
+  [synthesis, "Interview notes grouped by participant and research theme."],
+  [interview, "A remote usability interview with a USAspending user."],
+  [insights, "Airtable view of research findings organized by topic and user group."]
+] as const;
+---
+<figure class:list={["gallery", { sketches }]}>
+  <div>
+    {images.map(([src, alt]) => (
+      <a href={src.src} aria-label={`View full image. ${alt}`}>
+        <Image src={src} alt={alt} quality={95} loading="lazy" />
+      </a>
+    ))}
+  </div>
+  <figcaption>{sketches ? "Whiteboard sketches." : "Interviewing users to generate insights."}</figcaption>
+</figure>
+
+<style>
+  .gallery {
+    margin: 0 auto;
+    width: min(100%, 34.5rem);
+  }
+  .gallery div {
+    display: grid;
+    gap: 1.875rem;
+  }
+  .sketches { width: min(100%, 36rem); }
+  .sketches div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 4vw, 3.5rem) clamp(1rem, 2.5vw, 2.125rem);
+  }
+  .sketches figcaption { margin-top: var(--space-6); }
+  a {
+    min-width: 0;
+    box-shadow: 0 4px 10px rgb(0 0 0 / 20%);
+    cursor: zoom-in;
+  }
+  img { display: block; width: 100%; height: auto; aspect-ratio: 552 / 313; object-fit: cover; }
+  .sketches img { aspect-ratio: 3 / 4; }
+  figcaption {
+    margin-top: var(--space-5);
+    font: 400 0.875rem/1.25rem var(--roboto);
+    color: #383d42;
+    text-align: center;
+  }
+  @media (min-width: 851px) {
+    .sketches { grid-column: 1; grid-row: 1; }
+  }
+</style>

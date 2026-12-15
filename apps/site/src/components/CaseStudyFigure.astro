@@ -6,7 +6,7 @@ interface Props {
   asset: ImageMetadata;
   alt: string;
   caption?: string;
-  variant?: "overview" | "legacy" | "photo" | "full" | "sidebar" | "control" | "chart" | "record" | "amounts";
+  variant?: "overview" | "legacy" | "photo" | "full" | "sidebar" | "control" | "chart" | "record";
   width?: number;
   angle?: number;
   ratio?: string;
@@ -23,7 +23,7 @@ widths.push(Math.min(asset.width, width * 2));
       <Image
         src={asset}
         alt={alt}
-        widths={variant === "amounts" ? [asset.width] : widths}
+        widths={widths}
         sizes={`(max-width: ${width}px) 100vw, ${width}px`}
         format="webp"
         quality={variant === "photo" ? 85 : 95}
@@ -64,21 +64,15 @@ widths.push(Math.min(asset.width, width * 2));
   .overview .stage {
     padding: clamp(2.5rem, 8.333vw, 7.5rem) var(--gutter) 0;
     border-radius: 0;
-    background: linear-gradient(122.91deg, var(--blue) 5.78%, var(--rose) 96.61%);
+    background: var(--overview-background, linear-gradient(122.91deg, var(--blue) 5.78%, var(--rose) 96.61%));
+    background-blend-mode: color-burn;
     overflow: clip;
   }
-  .overview a { aspect-ratio: 804 / 581; }
-  .overview img { position: absolute; top: 0; }
+  .overview.search-crop a { aspect-ratio: 804 / 581; }
   .sidebar a { aspect-ratio: 846 / 576; }
   .legacy a { aspect-ratio: 894 / 953; }
 
   .record .stage { padding: 0; background: none; }
-  .record a { aspect-ratio: 1; }
-  .record img { object-fit: cover; height: 100%; object-position: top; }
-  /* Award Amounts occupies the left column of the 684 × 2048 design export. */
-  .amounts a { aspect-ratio: 330 / 340; }
-  .amounts img { position: absolute; width: calc(684 / 330 * 100%); transform: translate(-2.78%, -10.45%); }
-
   /* Preserve the framing of the original Search export in each view. */
   :is(.sidebar, .legacy, .search-crop) img {
     position: absolute;
@@ -93,8 +87,8 @@ widths.push(Math.min(asset.width, width * 2));
   .full.search-crop a { aspect-ratio: 846 / 2154; }
   .full.search-crop img { top: 0.01%; height: 99.99%; }
   .legacy .stage, .photo .stage, .full .stage { background: none; padding: 0; }
-  .legacy figcaption, .full figcaption { font-family: inherit; }
-  .legacy figcaption { color: black; margin-top: var(--space-3); }
+  .legacy figcaption, .full figcaption, .record figcaption { font-family: inherit; }
+  .legacy figcaption, .record figcaption { color: black; margin-top: var(--space-3); }
   .photo a, .full a { box-shadow: none; }
   .photo a { aspect-ratio: 600 / 415; }
   .photo img { height: 100%; object-fit: cover; }
